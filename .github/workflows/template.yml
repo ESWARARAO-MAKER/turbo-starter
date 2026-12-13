@@ -1,0 +1,47 @@
+name: Template check
+# Proves the template still works: makes a fresh project from it with the example removed,
+# then builds and tests that project, including the browser tests.
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  fresh-project:
+    runs-on: ubuntu-latest
+    env:
+      TEST_DATABASE_URL: postgresql://demoapp:demoapp@localhost:5432/demoapp_test
+      TEST_REDIS_URL: redis://localhost:6379
+    services:
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s
+          --health-timeout 3s --health-retries 10
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: demoapp
+          POSTGRES_PASSWORD: demoapp
+          POSTGRES_DB: demoapp
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U demoapp" --health-interval 5s
+          --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Make a project from the template
+        run: node scripts/new-project.mjs demo-app --dir "$RUNNER_TEMP/demo-app" --title "Demo App"
+      - name: Checks inside the new project
+        working-directory: ${{ runner.temp }}/demo-app
+        run: |
+          git init -q && git add -A
+          pnpm format:check
+          pnpm turbo run lint typecheck test build
+      - name: Browser tests inside the new project
+        working-directory: ${{ runner.temp }}/demo-app
+        run: pnpm e2e

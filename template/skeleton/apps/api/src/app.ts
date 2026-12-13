@@ -1,0 +1,37 @@
+import cors from "@fastify/cors";
+import rateLimit from "@fastify/rate-limit";
+import Fastify from "fastify";
+import type { FastifyInstance } from "fastify";
+import type { AppDeps } from "./deps.js";
+import { errorHandler } from "./errors.js";
+import { healthRoutes } from "./routes/health.js";
+
+/** Build the server without starting it, so tests can call it directly. */
+export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
+  const app = Fastify({
+    logger: process.env["NODE_ENV"] !== "test",
+    genReqId: () => crypto.randomUUID(),
+  });
+
+  app.setErrorHandler(errorHandler);
+  app.setNotFoundHandler((_request, reply) =>
+    reply.status(404).send({ error: { code: "not_found", message: "No such route" } }),
+  );
+
+  await app.register(cors, {
+    origin: deps.webOrigin,
+    methods: ["GET", "HEAD", "POST", "PATCH", "DELETE"],
+  });
+  await app.register(rateLimit, {
+    max: deps.rateLimit?.max ?? 300,
+    timeWindow: deps.rateLimit?.timeWindow ?? "1 minute",
+    ...(deps.redis ? { redis: deps.redis } : {}),
+    allowList: (request) => request.url === "/health",
+  });
+
+  await app.register(healthRoutes, deps);
+  // Register your own route plugins here, one file per area in src/routes/.
+  app.get("/", async () => ({ name: "api" }));
+
+  return app;
+}

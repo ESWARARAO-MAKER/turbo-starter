@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "@starter/ui/theme.css";
+@source "../../../packages/ui/src";
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}

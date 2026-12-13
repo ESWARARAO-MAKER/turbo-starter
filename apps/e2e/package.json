@@ -1,0 +1,22 @@
+{
+  "name": "@starter/e2e",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "e2e": "playwright test",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
+    "@starter/config": "workspace:*",
+    "@starter/db": "workspace:*",
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
+    "ioredis": "6.1.1",
+    "typescript": "6.0.3",
+    "drizzle-orm": "0.45.4"
+  }
+}
