@@ -43,7 +43,9 @@
   --color-danger: var(--danger);
   --color-success: var(--success);
   --color-warning: var(--warning);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* --font-brand is set by the app (next/font in apps/web/lib/font.ts); without it the system fonts are used. */
+  --font-sans:
+    var(--font-brand, ui-sans-serif), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius-card: 0.75rem;
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@starter/ui";
+import Link from "next/link";
 import { useTheme } from "../lib/theme";
 import type { ThemeChoice } from "../lib/theme";
 
@@ -62,6 +63,17 @@ export function SettingsScreen() {
             </div>
           ))}
         </dl>
+      </section>
+      <section aria-labelledby="design-heading">
+        <h2 id="design-heading" className="mb-2 font-medium">
+          For developers
+        </h2>
+        <Link
+          href="/design"
+          className="inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          Component gallery
+        </Link>
       </section>
     </div>
   );

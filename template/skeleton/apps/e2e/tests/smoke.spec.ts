@@ -12,7 +12,7 @@ test("no page logs a console error or fails a request", async ({ page }) => {
   page.on("console", (m) => m.type() === "error" && problems.push(`console: ${m.text()}`));
   page.on("pageerror", (e) => problems.push(`exception: ${e.message}`));
   page.on("response", (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
-  for (const path of ["/", "/settings"]) {
+  for (const path of ["/", "/settings", "/design"]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   }
@@ -41,7 +41,7 @@ test("phone shows the bottom bar, desktop shows the sidebar, nothing scrolls sid
 });
 
 for (const theme of ["light", "dark"] as const) {
-  for (const path of ["/", "/settings"]) {
+  for (const path of ["/", "/settings", "/design"]) {
     test(`${path} has no WCAG A/AA violations (${theme})`, async ({ page }) => {
       await page.addInitScript((value) => localStorage.setItem("theme", value), theme);
       await page.goto(path);

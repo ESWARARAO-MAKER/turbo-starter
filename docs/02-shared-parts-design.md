@@ -165,7 +165,7 @@ Goal: keep Claude Code working the way this project works, in this repo and in e
 
 ### 3.6 `/design` page
 
-Route `apps/web/app/design`, linked from Settings, not from the main navigation. It shows every component and state (default, focus, disabled, error, loading) with a theme switch. The `new-project` script removes it only if the project removes the components, so it stays by default.
+Route `apps/web/app/(app)/design`, linked from Settings, not from the main navigation. It shows every component and state (default, focus, disabled, error, loading) with a theme switch. The `new-project` script removes it only if the project removes the components, so it stays by default.
 
 ## 4. Tests
 

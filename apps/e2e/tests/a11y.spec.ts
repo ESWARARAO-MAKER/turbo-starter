@@ -45,11 +45,12 @@ for (const theme of ["light", "dark"] as const) {
       await page.addInitScript((value) => localStorage.setItem("theme", value), theme);
     });
 
-    for (const path of ["/", "/upcoming", "/all", "/done", "/settings"]) {
+    for (const path of ["/", "/upcoming", "/all", "/done", "/settings", "/design"]) {
       test(`${path} has no WCAG A/AA violations`, async ({ page }) => {
         await page.goto(path);
         await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-        if (path !== "/settings") await expect(page.getByRole("list")).toBeVisible();
+        if (path !== "/settings" && path !== "/design")
+          await expect(page.getByRole("list")).toBeVisible();
         await expectNoViolations(page, path);
       });
     }

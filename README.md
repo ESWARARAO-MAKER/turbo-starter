@@ -74,6 +74,10 @@ Measured on 14 Dec 2026. These are real numbers with their limits, not claims.
 
 **Limits.** Lighthouse ran against localhost with simulated throttling, so a real phone on a real network will be slower. The performance score is for one page with eight tasks, not a large list. Automated accessibility tools find roughly a third to a half of real problems; nothing here replaces testing with a screen reader. It was tested in Chrome only, not on a real iPhone or Android device. Lighthouse found one miss on the first run (a missing favicon, logged as a console error); it was fixed and a test now fails on any console error or failed request.
 
+## Components and font
+
+Settings has a link to `/design`, a page that shows every component in `@starter/ui` and its states in both themes. It is covered by the same accessibility checks as the real screens. The font is Inter (variable, self-hosted through `next/font`, licence SIL OFL 1.1); change it in `apps/web/lib/font.ts`.
+
 ## Use it as a template
 
 ```bash
