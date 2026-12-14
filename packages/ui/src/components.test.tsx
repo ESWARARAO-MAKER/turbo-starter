@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   AppShell,
   Badge,
@@ -151,5 +151,27 @@ describe("AppShell", () => {
       </AppShell>,
     );
     expect(withExtra.match(/Projects/g)).toHaveLength(2);
+  });
+});
+
+describe("React warnings", () => {
+  it("rendering the shell logs no warning (for example a missing list key)", () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    html(
+      <AppShell
+        appName="Demo"
+        items={[
+          { href: "/", label: "Home" },
+          { href: "/a", label: "A" },
+        ]}
+        currentPath="/"
+        renderLink={renderLink}
+      >
+        x
+      </AppShell>,
+    );
+    const calls = spy.mock.calls.map((c) => String(c[0]));
+    spy.mockRestore();
+    expect(calls).toEqual([]);
   });
 });

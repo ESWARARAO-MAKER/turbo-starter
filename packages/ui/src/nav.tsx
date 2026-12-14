@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { ReactNode } from "react";
 import { cn } from "./cn";
 
@@ -101,20 +102,24 @@ export function BottomNav({
     >
       {items.map((item) => {
         const active = isActive(item.href, currentPath);
-        return renderLink({
-          href: item.href,
-          ...(active ? { "aria-current": "page" as const } : {}),
-          className: cn(
-            "flex flex-col items-center justify-center gap-1 text-xs font-medium focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent",
-            active ? "text-accent" : "text-muted",
-          ),
-          children: (
-            <>
-              {item.icon}
-              {item.label}
-            </>
-          ),
-        });
+        return (
+          <Fragment key={item.href}>
+            {renderLink({
+              href: item.href,
+              ...(active ? { "aria-current": "page" as const } : {}),
+              className: cn(
+                "flex flex-col items-center justify-center gap-1 text-xs font-medium focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent",
+                active ? "text-accent" : "text-muted",
+              ),
+              children: (
+                <>
+                  {item.icon}
+                  {item.label}
+                </>
+              ),
+            })}
+          </Fragment>
+        );
       })}
     </nav>
   );
