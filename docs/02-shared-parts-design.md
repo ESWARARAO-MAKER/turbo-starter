@@ -65,7 +65,7 @@ packages/
 
 - The API and the worker both read configuration through `@starter/env`, write logs through `@starter/logger`, and get Redis from `@starter/redis`.
 - The API adds jobs through `@starter/queue`. The worker runs them.
-- The worker never listens on a port. It has a small health file or check so Docker and CI can tell it is alive.
+- The worker never listens on a port. It writes a heartbeat file every 10 seconds, and `pnpm --filter @starter/worker health` exits 0 when the file is fresh.
 
 ## 3. Low-level design
 
@@ -141,6 +141,27 @@ Today `apps/web/lib/api.ts` holds the request helper, the error class and the li
 - Query helpers (key factories, optimistic-update helpers) stay in the web app until a second app needs them.
 - Tests: unit tests with a fake `fetch` for success, a 204, an API error body, a non-JSON error, a network failure, and a response that fails schema validation.
 - Estimate: 1–2 hours, as part of milestone 8a.
+
+### 3.8 Rules for Claude Code (proposed, awaiting approval)
+
+Goal: keep Claude Code working the way this project works, in this repo and in every project made from it.
+
+- **`CLAUDE.md` at the repo root** (kept short, under about 80 lines), stating:
+  1. _Look before you build._ Before creating any component, hook, route, schema or package, search `packages/ui`, `packages/shared`, the other packages and the web app for an existing one. Reuse it. Create a new one only if nothing fits, and say what you searched.
+  2. _Follow the theme._ Colours, spacing and fonts come from the tokens in `packages/ui/src/theme.css`. No raw colour values, no new CSS framework, light and dark must both work, controls are at least 44 px.
+  3. _Keep it simple._ Smallest change that works; no new abstraction until there are two real uses; no new dependency without saying why; versions pinned and at least three days old.
+  4. _Design before code_ for anything new: requirements, high-level and low-level design agreed first.
+  5. _Checks._ Run `pnpm turbo run lint typecheck test build` and `pnpm format:check` before saying a change is done; UI changes also run `pnpm e2e`.
+  6. _Git._ Work on a branch, never commit to `main`, `staging` or `production` directly, never force-push, and never merge one environment branch into another (for example `staging` into `main`) unless the user asks in that message. Open a pull request instead. Never commit `.env` or secrets.
+  7. _Where things live:_ a five-line map of the packages and the add-a-feature checklist from `docs/using-the-template.md`.
+- **Skills in `.claude/skills/`**, each a short `SKILL.md`, loaded only when relevant:
+  - `add-ui-component`: search first; use tokens; add to the `/design` page; add an axe check.
+  - `add-api-route`: schema in `shared`, route file, `getCurrentUserId`, test against the real database, add the table to the truncate lists.
+  - `add-queue-job`: `defineJob`, register it, test through a real queue.
+  - `before-you-finish`: the checks list and what to report.
+- **Optional hook** in `.claude/settings.json` that refuses edits to `.env` files and blocks `git push` to `main`. It stays a proposal until you say you want it, because hooks run commands on every action.
+- The `new-project` script copies `CLAUDE.md` and the skills into new projects, with the project name filled in.
+- Estimate: 1–2 hours, as part of milestone 9. Tested by reading it back against a few real tasks ("add a Select to a form", "add a notes column") to see whether the instructions lead to the reuse and the checks.
 
 ### 3.6 `/design` page
 

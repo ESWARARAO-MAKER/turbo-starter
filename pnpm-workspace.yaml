@@ -5,3 +5,6 @@ packages:
 # Dependencies allowed to run install scripts (esbuild downloads its native binary).
 allowBuilds:
   esbuild: true
+  # Optional native speed-up for BullMQ's msgpackr. It falls back to plain JavaScript, so its
+  # install script is not run (fewer scripts from the internet on your machine).
+  msgpackr-extract: false

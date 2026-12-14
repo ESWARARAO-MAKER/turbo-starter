@@ -43,6 +43,8 @@ export const EXAMPLE_PATHS = [
   "apps/web/lib/dates.test.ts",
   "apps/web/lib/use-delete-with-undo.ts",
   "apps/web/lib/use-shortcuts.ts",
+  "apps/worker/src/jobs/due-today-digest.ts",
+  "apps/worker/src/jobs/due-today-digest.test.ts",
   "apps/e2e/tests/flows.spec.ts",
   "apps/e2e/tests/a11y.spec.ts",
   "docs/adr/0002-offset-cursor-and-view-rules.md",
