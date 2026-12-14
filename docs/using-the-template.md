@@ -42,6 +42,10 @@ pnpm dev
 5. **Screen.** Add a call to `apps/web/lib/api.ts`, a page under `apps/web/app/(app)/`, and a link in `components/nav-items.tsx`.
 6. **Tables in tests.** Add the new table to the `truncate` lists in `apps/api/src/test-support/harness.ts` and `apps/e2e/fixtures.ts`, or tests will see each other's data.
 
+## Rules for Claude Code
+
+The project has a `CLAUDE.md` and skills in `.claude/skills/`. They tell Claude Code to reuse existing components and routes before creating new ones, follow the theme tokens, keep changes simple, design before building, run the checks, and never commit to `main`, `staging` or `production` or merge one environment branch into another. Edit them as the project's own rules change. They guide Claude Code; they do not enforce anything, so turn on branch protection on GitHub as well.
+
 ## Things to know before you deploy
 
 - There is no login. Add authentication first (see the README).

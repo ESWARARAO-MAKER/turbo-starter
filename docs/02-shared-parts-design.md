@@ -1,6 +1,6 @@
 # Shared parts: design addendum
 
-Status: **approved 14 Dec 2026. Building.** This extends [01-design.md](01-design.md). Nothing here changes what is already built; it moves repeated setup into packages so every new project starts with it.
+Status: **approved 14 Dec 2026. Built (milestones 7a to 9).** This extends [01-design.md](01-design.md). Nothing here changes what is already built; it moves repeated setup into packages so every new project starts with it.
 
 ## 1. Requirements
 
@@ -142,7 +142,7 @@ Today `apps/web/lib/api.ts` holds the request helper, the error class and the li
 - Tests: unit tests with a fake `fetch` for success, a 204, an API error body, a non-JSON error, a network failure, and a response that fails schema validation.
 - Estimate: 1–2 hours, as part of milestone 8a.
 
-### 3.8 Rules for Claude Code (proposed, awaiting approval)
+### 3.8 Rules for Claude Code (approved 14 Dec 2026, built in 9; the optional hook was not built)
 
 Goal: keep Claude Code working the way this project works, in this repo and in every project made from it.
 
