@@ -19,7 +19,10 @@
     "drizzle-orm": "0.45.4",
     "ioredis": "6.1.1",
     "@fastify/rate-limit": "11.3.0",
-    "@fastify/cors": "11.4.3"
+    "@fastify/cors": "11.4.3",
+    "@starter/env": "workspace:*",
+    "@starter/logger": "workspace:*",
+    "@starter/redis": "workspace:*"
   },
   "devDependencies": {
     "@starter/config": "workspace:*",

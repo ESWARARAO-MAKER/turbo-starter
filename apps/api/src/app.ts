@@ -11,10 +11,11 @@ import { taskRoutes } from "./routes/tasks.js";
 
 /** Build the server without starting it, so tests can call it directly. */
 export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
+  // pino's Logger is a valid Fastify logger; the cast only widens the type to the common one.
   const app = Fastify({
-    logger: process.env["NODE_ENV"] !== "test",
+    ...(deps.logger ? { loggerInstance: deps.logger } : { logger: false }),
     genReqId: () => crypto.randomUUID(),
-  });
+  }) as unknown as FastifyInstance;
 
   app.setErrorHandler(errorHandler);
   app.setNotFoundHandler((_request, reply) =>

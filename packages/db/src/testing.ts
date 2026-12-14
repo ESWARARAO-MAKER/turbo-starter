@@ -26,7 +26,7 @@ export async function ensureTestDatabase(name: string): Promise<string> {
   } finally {
     await admin.end();
   }
-  const { db, close } = createDb(url);
+  const { db, close } = createDb(url, { statementTimeoutMs: 0 });
   try {
     await runMigrations(db);
   } finally {

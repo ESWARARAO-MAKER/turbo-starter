@@ -34,6 +34,7 @@ export default defineConfig({
         DATABASE_URL: databaseUrl,
         REDIS_URL,
         APP_TIMEZONE: "UTC",
+        LOG_LEVEL: "warn",
       },
     },
     {
