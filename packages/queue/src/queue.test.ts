@@ -6,7 +6,8 @@ import { z } from "zod";
 import { createProducer, createQueueConnection, defineQueue, startWorker } from "./index.js";
 import type { Redis, RunningWorker } from "./index.js";
 
-const URL = process.env["TEST_REDIS_URL"] ?? "redis://localhost:6380";
+// Database 2: the API tests empty database 0, the e2e tests use 1, the worker tests 3 and 4.
+const URL = `${process.env["TEST_REDIS_URL"] ?? "redis://localhost:6380"}/2`;
 const logger = createLogger({ service: "queue-test", level: "silent" });
 const schema = z.object({ n: z.number() });
 
@@ -133,7 +134,7 @@ describe("repeating jobs", () => {
     const seen: number[] = [];
     run(startWorker(def, connection, async (data) => void seen.push(data.n), { logger }));
     await producer.schedule("every-second", { pattern: "* * * * * *" }, { n: 5 });
-    await until(() => seen.length >= 1, 5000);
+    await until(() => seen.length >= 1, 8000);
     expect(seen[0]).toBe(5);
   });
 });

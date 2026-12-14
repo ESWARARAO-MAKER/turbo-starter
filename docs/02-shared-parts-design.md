@@ -132,7 +132,7 @@ Rules for every component: tokens only (no raw colours), minimum 44 px touch tar
 
 Font: `next/font/local` loads one variable font file from `apps/web/app/fonts`, exposed as the `--font-sans` token that `theme.css` already references. A licence note for the chosen font goes in the README (Inter is under the SIL Open Font License).
 
-### 3.7 Reusable API client (proposed, awaiting approval)
+### 3.7 Reusable API client (approved 14 Dec 2026, built in 8a)
 
 Today `apps/web/lib/api.ts` holds the request helper, the error class and the list of calls together. Proposal: split it into a generic part and a per-project part.
 

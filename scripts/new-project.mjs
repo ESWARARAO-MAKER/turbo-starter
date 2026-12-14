@@ -35,6 +35,7 @@ export const EXAMPLE_PATHS = [
   "apps/web/app/(app)/projects",
   "apps/web/app/(app)/tags",
   "apps/web/components/task-dialog.tsx",
+  "apps/web/components/sidebar-extra.tsx",
   "apps/web/components/task-row.tsx",
   "apps/web/components/task-screen.tsx",
   "apps/web/components/quick-add.tsx",

@@ -17,7 +17,8 @@
     "react-dom": "19.3.1",
     "@starter/ui": "workspace:*",
     "@tanstack/react-query": "5.108.7",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "@starter/api-client": "workspace:*"
   },
   "devDependencies": {
     "@starter/config": "workspace:*",

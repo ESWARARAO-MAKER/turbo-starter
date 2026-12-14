@@ -1,12 +1,10 @@
 "use client";
 
-import { Checkbox, IconButton, TrashIcon, cn } from "@starter/ui";
+import { Badge, Checkbox, IconButton, TrashIcon, cn } from "@starter/ui";
 import type { Task } from "@starter/shared";
 import { dueLabel, todayString } from "../lib/dates";
 import { useUpdateTask } from "../lib/queries";
 import { useDeleteWithUndo } from "../lib/use-delete-with-undo";
-
-const PRIORITY_STYLE = { high: "text-danger", normal: "", low: "text-muted" } as const;
 
 export function TaskRow({ task, onOpen }: { task: Task; onOpen: (task: Task) => void }) {
   const update = useUpdateTask();
@@ -36,7 +34,7 @@ export function TaskRow({ task, onOpen }: { task: Task; onOpen: (task: Task) => 
           {task.title}
         </span>
         {(due || task.priority !== "normal" || task.tags.length > 0) && (
-          <span className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs">
+          <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
             {due && !done && (
               <span
                 className={cn(
@@ -51,14 +49,12 @@ export function TaskRow({ task, onOpen }: { task: Task; onOpen: (task: Task) => 
               </span>
             )}
             {task.priority !== "normal" && (
-              <span className={PRIORITY_STYLE[task.priority]}>
+              <Badge tone={task.priority === "high" ? "danger" : "neutral"}>
                 {task.priority === "high" ? "High priority" : "Low priority"}
-              </span>
+              </Badge>
             )}
             {task.tags.map((tag) => (
-              <span key={tag.id} className="text-muted">
-                # {tag.name}
-              </span>
+              <Badge key={tag.id}># {tag.name}</Badge>
             ))}
           </span>
         )}

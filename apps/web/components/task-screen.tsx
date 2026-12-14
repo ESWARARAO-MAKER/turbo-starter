@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, SearchIcon, TextInput } from "@starter/ui";
+import { Button, Card, EmptyState, SearchIcon, Skeleton, TextInput } from "@starter/ui";
 import type { Task } from "@starter/shared";
 import { useEffect, useState } from "react";
 import type { TaskFilters } from "../lib/api";
@@ -64,20 +64,24 @@ export function TaskScreen({ title, filters, titleFrom }: Props) {
       {query.isPending && (
         <ul aria-label="Loading tasks" className="flex flex-col gap-2">
           {[0, 1, 2].map((i) => (
-            <li key={i} className="h-14 animate-pulse rounded-card bg-surface-2" />
+            <li key={i}>
+              <Skeleton className="h-14" />
+            </li>
           ))}
         </ul>
       )}
       {query.isError && (
-        <div role="alert" className="rounded-card border border-border bg-surface p-4">
+        <Card role="alert">
           <p className="mb-3 text-danger">{query.error.message}</p>
           <Button onClick={() => void query.refetch()}>Try again</Button>
-        </div>
+        </Card>
       )}
       {query.isSuccess && tasks.length === 0 && (
-        <p className="rounded-card border border-dashed border-border p-6 text-center text-muted">
-          {q ? `No tasks match "${q}".` : (EMPTY[filters.view ?? "all"] ?? EMPTY["all"])}
-        </p>
+        <EmptyState
+          title={
+            q ? `No tasks match "${q}".` : (EMPTY[filters.view ?? "all"] ?? EMPTY["all"] ?? "")
+          }
+        />
       )}
       {tasks.length > 0 && (
         <ul className="flex flex-col gap-2">

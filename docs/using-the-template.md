@@ -39,7 +39,7 @@ pnpm dev
 2. **Shapes.** Add Zod schemas in `packages/shared/src/`. The web app and the API both use them, so they cannot drift.
 3. **Route.** Add a file in `apps/api/src/routes/` and register it in `app.ts`. Use `getCurrentUserId(request)` to scope every query to the user.
 4. **Test.** Copy the pattern in `apps/api/src/platform.test.ts`: real app, real test database.
-5. **Screen.** Add a call to `apps/web/lib/api.ts`, a page under `apps/web/app/(app)/`, and a link in `components/nav-links.tsx`.
+5. **Screen.** Add a call to `apps/web/lib/api.ts`, a page under `apps/web/app/(app)/`, and a link in `components/nav-items.tsx`.
 6. **Tables in tests.** Add the new table to the `truncate` lists in `apps/api/src/test-support/harness.ts` and `apps/e2e/fixtures.ts`, or tests will see each other's data.
 
 ## Things to know before you deploy

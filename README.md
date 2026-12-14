@@ -30,14 +30,21 @@ pnpm services:up && pnpm e2e   # Playwright, uses your installed Chrome
 
 ## Layout
 
-| Path              | Purpose                                                                     |
-| ----------------- | --------------------------------------------------------------------------- |
-| `apps/web`        | Next.js app                                                                 |
-| `apps/api`        | Fastify server, environment validated at start-up                           |
-| `packages/db`     | Drizzle schema, SQL migrations, seed, client. Tests need `pnpm services:up` |
-| `packages/shared` | Zod schemas and types used by both                                          |
-| `packages/config` | TypeScript and ESLint presets                                               |
-| `docs/`           | Design and decision records                                                 |
+| Path                  | Purpose                                                                     |
+| --------------------- | --------------------------------------------------------------------------- |
+| `apps/web`            | Next.js app                                                                 |
+| `apps/api`            | Fastify server, environment validated at start-up                           |
+| `packages/db`         | Drizzle schema, SQL migrations, seed, client. Tests need `pnpm services:up` |
+| `packages/shared`     | Zod schemas and types used by both                                          |
+| `packages/config`     | TypeScript and ESLint presets                                               |
+| `apps/worker`         | Background jobs (BullMQ): a daily job, heartbeat file, clean shutdown       |
+| `packages/ui`         | Tokens, buttons, form fields, dialog, app shell, toasts. Router-free        |
+| `packages/api-client` | `createApiClient`: one request helper, one `ApiError`, checked answers      |
+| `packages/env`        | `loadEnv(schema, source)`: validated settings, error names the variable     |
+| `packages/logger`     | `createLogger`: JSON logs with secrets redacted, pretty in a terminal       |
+| `packages/redis`      | `createRedis`: capped retries, throttled error log, clean close             |
+| `packages/queue`      | `defineQueue`, `createProducer`, `startWorker` on BullMQ                    |
+| `docs/`               | Design and decision records                                                 |
 
 Login is planned for v2.
 

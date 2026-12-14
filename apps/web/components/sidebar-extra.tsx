@@ -6,7 +6,7 @@ import { useState } from "react";
 import { api } from "../lib/api";
 import { keys, useProjects, useTags } from "../lib/queries";
 import { useToasts } from "../lib/toasts";
-import { NavLink, VIEWS } from "./nav-links";
+import { AppNavLink } from "./nav-link";
 
 function AddName({ label, onAdd }: { label: string; onAdd: (name: string) => Promise<void> }) {
   const [name, setName] = useState("");
@@ -36,12 +36,15 @@ function AddName({ label, onAdd }: { label: string; onAdd: (name: string) => Pro
   );
 }
 
-/** Used in the desktop sidebar and in the phone slide-over menu. */
-export function SideNav({ onNavigate }: { onNavigate?: () => void }) {
+const sectionHeading = "px-3 text-xs font-semibold uppercase tracking-wide text-muted";
+
+/** The todo app's own sidebar sections. */
+export function ProjectsAndTags({ onNavigate }: { onNavigate?: () => void }) {
   const client = useQueryClient();
   const toasts = useToasts();
   const projects = useProjects();
   const tags = useTags();
+  const nav = onNavigate ? { onNavigate } : {};
 
   const add = (kind: "project" | "tag") => async (name: string) => {
     try {
@@ -53,49 +56,27 @@ export function SideNav({ onNavigate }: { onNavigate?: () => void }) {
   };
 
   return (
-    <nav aria-label="Sidebar" className="flex flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        {VIEWS.map((view) => (
-          <NavLink key={view.href} {...view} {...(onNavigate ? { onNavigate } : {})} />
-        ))}
-      </div>
+    <>
       <section aria-labelledby="projects-heading" className="flex flex-col gap-1">
-        <h2
-          id="projects-heading"
-          className="px-3 text-xs font-semibold uppercase tracking-wide text-muted"
-        >
+        <h2 id="projects-heading" className={sectionHeading}>
           Projects
         </h2>
         {(projects.data ?? [])
           .filter((p) => !p.archived)
           .map((p) => (
-            <NavLink
-              key={p.id}
-              href={`/projects/${p.id}`}
-              label={p.name}
-              {...(onNavigate ? { onNavigate } : {})}
-            />
+            <AppNavLink key={p.id} href={`/projects/${p.id}`} label={p.name} {...nav} />
           ))}
         <AddName label="New project" onAdd={add("project")} />
       </section>
       <section aria-labelledby="tags-heading" className="flex flex-col gap-1">
-        <h2
-          id="tags-heading"
-          className="px-3 text-xs font-semibold uppercase tracking-wide text-muted"
-        >
+        <h2 id="tags-heading" className={sectionHeading}>
           Tags
         </h2>
         {(tags.data ?? []).map((t) => (
-          <NavLink
-            key={t.id}
-            href={`/tags/${t.id}`}
-            label={`# ${t.name}`}
-            {...(onNavigate ? { onNavigate } : {})}
-          />
+          <AppNavLink key={t.id} href={`/tags/${t.id}`} label={`# ${t.name}`} {...nav} />
         ))}
         <AddName label="New tag" onAdd={add("tag")} />
       </section>
-      <NavLink href="/settings" label="Settings" {...(onNavigate ? { onNavigate } : {})} />
-    </nav>
+    </>
   );
 }
