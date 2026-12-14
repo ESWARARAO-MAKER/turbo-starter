@@ -4,6 +4,7 @@ import { createQueueConnection } from "@starter/queue";
 import { closeRedis } from "@starter/redis";
 import { loadEnv } from "./env.js";
 import { startHeartbeat } from "./health.js";
+import type { RunningJob } from "./job.js";
 import { jobs } from "./jobs/index.js";
 
 function readEnv() {
@@ -24,17 +25,16 @@ const { db, close: closeDb } = createDb(env.DATABASE_URL, {
 const connection = createQueueConnection(env.REDIS_URL, "worker", logger);
 const deps = { db, logger, timezone: env.APP_TIMEZONE, digestHour: env.DIGEST_HOUR };
 
-const running = await Promise.all(jobs.map((job) => job.start(connection, deps)));
-const stopHeartbeat = startHeartbeat(env.HEALTH_FILE);
-logger.info({ jobs: jobs.map((j) => j.name) }, "Worker ready");
-
+// Signal handlers come first, so a stop request that arrives while starting up is still handled cleanly.
 let stopping = false;
+const heartbeat: { stop?: () => void } = {};
+const running: RunningJob[] = [];
 async function shutdown(signal: string): Promise<void> {
   if (stopping) return;
   stopping = true;
   logger.info({ signal }, "Shutting down");
   try {
-    stopHeartbeat();
+    heartbeat.stop?.();
     // Stop taking jobs and let running ones finish (up to 30 s).
     await Promise.all(running.map((job) => job.close(30_000)));
     await closeRedis(connection);
@@ -50,3 +50,7 @@ async function shutdown(signal: string): Promise<void> {
 }
 for (const signal of ["SIGINT", "SIGTERM"] as const)
   process.on(signal, () => void shutdown(signal));
+
+running.push(...(await Promise.all(jobs.map((job) => job.start(connection, deps)))));
+heartbeat.stop = startHeartbeat(env.HEALTH_FILE);
+logger.info({ jobs: jobs.map((j) => j.name) }, "Worker ready");
